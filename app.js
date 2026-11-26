@@ -16,7 +16,7 @@ const escurecer=h=>'#'+[1,3,5].map(k=>Math.round(parseInt(h.substr(k,2),16)*.8).
 const salvar=()=>{try{localStorage.setItem('imoveis_rascunho',JSON.stringify({config:draftCfg,imoveis:draft}))}catch(e){alert('Memória do navegador cheia. Use links de foto em vez de enviar arquivos.')}};
 function aplicar(){
  const c=cfg(),r=document.documentElement.style;
- $('#brand').textContent=c.marca;$('#hTitulo').textContent=c.titulo;$('#hSub').textContent=c.sub;$('#rodape').textContent=c.rodape;document.title=c.marca;
+ $('#brand').textContent=c.marca;$('#hTitulo').textContent=c.titulo;$('#hSub').textContent=c.sub;$('#rodape').textContent=c.rodape;
  r.setProperty('--ac',c.cor);r.setProperty('--acd',escurecer(c.cor));
 }
 
