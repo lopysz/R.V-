@@ -1,7 +1,7 @@
 /* ESTILO: cores, tamanhos e layout do site. As cores principais estão em :root. */
-:root{--bg:#f5f6f8;--card:#fff;--ink:#0f172a;--mut:#64748b;--ln:#e2e6ec;--ac:#0f6b8f;--acd:#0b5472;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--bar:#0f172a;--desc:#334155;--ph:#e9edf2;--hov:#b9c3d0;--logo:#0b4a7d;color-scheme:light}
+:root{--bg:#f5f6f8;--card:#fff;--ink:#0f172a;--mut:#64748b;--ln:#e2e6ec;--ac:#0f6b8f;--acd:#0b5472;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--bar:#0f172a;--desc:#334155;--ph:#e9edf2;--hov:#b9c3d0;--logo:var(--ac);--acink:#fff;color-scheme:light}
 /* TEMA NOTURNO: cores usadas quando o modo noturno está ligado. */
-[data-theme=dark]{--bg:#000;--card:#111214;--ink:#f1f3f5;--mut:#9aa0a8;--ln:#2a2c30;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--bar:#1c1d21;--desc:#cfd3d8;--ph:#1a1b1e;--hov:#4a4d54;--logo:#5ab0ee;color-scheme:dark}
+[data-theme=dark]{--bg:#000;--card:#111214;--ink:#f1f3f5;--mut:#9aa0a8;--ln:#2a2c30;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--bar:#1c1d21;--desc:#cfd3d8;--ph:#1a1b1e;--hov:#4a4d54;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -64,7 +64,7 @@ dialog::backdrop{background:rgba(15,23,42,.55)}
 .dp{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:18px 0 2px}
 .desc{white-space:pre-line;color:var(--desc);margin:16px 0}
 .agent{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--bg);border-radius:12px;padding:14px 16px}
-.btn{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn{display:inline-block;background:var(--ac);color:var(--acink);border:0;border-radius:10px;padding:12px 20px;font-weight:600;cursor:pointer;text-decoration:none}
 .btn:hover{background:var(--acd)}
 .btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--ln)}
 form .row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}

@@ -14,10 +14,11 @@ const lista=()=>user?draft:pub;
 const pode=()=>!!user;
 const escurecer=h=>'#'+[1,3,5].map(k=>Math.round(parseInt(h.substr(k,2),16)*.8).toString(16).padStart(2,'0')).join('');
 const salvar=()=>{try{localStorage.setItem('imoveis_rascunho',JSON.stringify({config:draftCfg,imoveis:draft}))}catch(e){alert('Memória do navegador cheia. Use links de foto em vez de enviar arquivos.')}};
+const luz=h=>{const [r,g,b]=[1,3,5].map(k=>parseInt(h.substr(k,2),16)/255);return .2126*r+.7152*g+.0722*b};
 function aplicar(){
  const c=cfg(),r=document.documentElement.style;
  $('#brand').textContent=c.marca;$('#hTitulo').textContent=c.titulo;$('#hSub').textContent=c.sub;$('#rodape').textContent=c.rodape;
- r.setProperty('--ac',c.cor);r.setProperty('--acd',escurecer(c.cor));
+ r.setProperty('--ac',c.cor);r.setProperty('--acd',escurecer(c.cor));r.setProperty('--acink',luz(c.cor)>.55?'#0f172a':'#fff');
 }
 
 async function init(){
