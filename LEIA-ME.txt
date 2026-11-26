@@ -1,0 +1,1 @@
+Coloque aqui as fotos dos imóveis (ex.: sala.jpg) e use o caminho fotos/sala.jpg no cadastro.
