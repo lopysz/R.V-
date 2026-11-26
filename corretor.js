@@ -3,7 +3,7 @@
 $('#loginBtn').onclick=()=>{
  if(user)return;
  $('#dt').textContent='Entrar como corretor';
- $('#dbody').innerHTML=`<form id="lf"><label>Usuário<input id="lu" autocomplete="username" autocapitalize="none" required></label><label>Senha<input id="ls" type="password" autocomplete="current-password" required></label><p class="err" id="le" hidden>Usuário ou senha incorretos.</p><div class="fl"><button class="btn" type="submit">Entrar</button></div></form><div class="teste"><b>Contas de teste</b> (apague antes de divulgar)<br>maria / maria123<br>joao / joao123<br>ana / ana123<br>admin / admin123</div>`;
+ $('#dbody').innerHTML=`<form id="lf"><label>Usuário<input id="lu" autocomplete="username" autocapitalize="none" required></label><label>Senha<input id="ls" type="password" autocomplete="current-password" required></label><p class="err" id="le" hidden>Usuário ou senha incorretos.</p><div class="fl"><button class="btn" type="submit">Entrar</button></div></form>`;
  $('#lf').onsubmit=e=>{e.preventDefault();const u=$('#lu').value.trim().toLowerCase(),c=CORRETORES.find(x=>x.login===u);
   if(c&&c.senha===$('#ls').value){user=c;sessionStorage.setItem('user',c.id);abrirRascunho();dlg.close();desenhar()}else $('#le').hidden=false};
  dlg.showModal();

@@ -1,5 +1,7 @@
 /* ESTILO: cores, tamanhos e layout do site. As cores principais estão em :root. */
-:root{--bg:#f5f6f8;--card:#fff;--ink:#0f172a;--mut:#64748b;--ln:#e2e6ec;--ac:#0f6b8f;--acd:#0b5472;--ok:#15803d;--warn:#b45309;--bad:#b91c1c}
+:root{--bg:#f5f6f8;--card:#fff;--ink:#0f172a;--mut:#64748b;--ln:#e2e6ec;--ac:#0f6b8f;--acd:#0b5472;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--bar:#0f172a;--desc:#334155;--ph:#e9edf2;--hov:#b9c3d0;color-scheme:light}
+/* TEMA NOTURNO: cores usadas quando o modo noturno está ligado. */
+[data-theme=dark]{--bg:#0b1220;--card:#131c2e;--ink:#e8edf5;--mut:#94a3b8;--ln:#26324a;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--bar:#1b2740;--desc:#cbd5e1;--ph:#1c2740;--hov:#3b4a68;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -10,25 +12,26 @@ header{background:var(--card);border-bottom:1px solid var(--ln)}
 .brand{font-weight:700;font-size:18px;letter-spacing:-.01em}
 .link{background:none;border:0;color:var(--mut);cursor:pointer;font-size:14px;padding:8px}
 .link:hover{color:var(--ink)}
+.acts{display:flex;align-items:center;gap:4px}
 .hero{padding:40px 0 28px}
 h1{font-size:clamp(28px,5vw,42px);line-height:1.1;letter-spacing:-.025em;margin:0 0 8px;font-weight:700}
 .sub{color:var(--mut);margin:0;font-size:17px;max-width:52ch}
-.bar{background:var(--ink);color:#fff;font-size:14px}
+.bar{background:var(--bar);color:#fff;font-size:14px}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-top:10px;padding-bottom:10px}
 .bar b{font-weight:600;margin-right:auto}
 .bar button{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13px}
 .bar button:hover{background:rgba(255,255,255,.22)}
-.bar .pri{background:#fff;color:var(--ink);font-weight:600}
+.bar .pri{background:#fff;color:#0f172a;font-weight:600}
 .filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:24px}
 .filters input,.filters select{width:100%;height:46px;border:1px solid var(--ln);background:var(--card);border-radius:10px;padding:0 14px}
 .count{color:var(--mut);font-size:14px;margin:0 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;padding-bottom:60px}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:border-color .15s}
-.card:hover{border-color:#b9c3d0}
-.ph,.card img.cv{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#e9edf2}
+.card:hover{border-color:var(--hov)}
+.ph,.card img.cv{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--ph)}
 .ph{display:grid;place-items:center;color:var(--mut);font-size:14px}
 .pic{position:relative}
-.tag{position:absolute;top:12px;left:12px;background:#fff;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:600}
+.tag{position:absolute;top:12px;left:12px;background:var(--card);border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:600}
 .tag.reservado{color:var(--warn)}.tag.vendido{color:var(--bad)}.tag.venda{color:var(--ok)}
 .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
 .price{font-size:26px;font-weight:700;letter-spacing:-.02em}
@@ -38,12 +41,12 @@ h1{font-size:clamp(28px,5vw,42px);line-height:1.1;letter-spacing:-.025em;margin:
 .facts span small{color:var(--mut);font-size:13px}
 .by{margin-top:10px;font-size:13px;color:var(--mut)}
 .edit{display:flex;gap:8px;margin-top:12px}
-.edit button{flex:1;border:1px solid var(--ln);background:#fff;border-radius:8px;padding:7px;cursor:pointer;font-size:13px}
+.edit button{flex:1;border:1px solid var(--ln);background:var(--card);border-radius:8px;padding:7px;cursor:pointer;font-size:13px}
 .edit .del{color:var(--bad)}
 .empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--mut)}
-dialog{border:0;border-radius:16px;padding:0;width:min(760px,calc(100% - 24px));max-height:92vh;color:var(--ink)}
+dialog{border:0;border-radius:16px;padding:0;width:min(760px,calc(100% - 24px));max-height:92vh;color:var(--ink);background:var(--card)}
 dialog::backdrop{background:rgba(15,23,42,.55)}
-.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:#fff;z-index:2}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:var(--card);z-index:2}
 .dh h2{margin:0;font-size:18px}
 .x{background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--mut)}
 .db{padding:22px}
@@ -52,14 +55,14 @@ dialog::backdrop{background:rgba(15,23,42,.55)}
 .thumbs img{width:76px;height:56px;object-fit:cover;border-radius:8px;cursor:pointer;opacity:.6;border:2px solid transparent}
 .thumbs img.on{opacity:1;border-color:var(--ac)}
 .dp{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:18px 0 2px}
-.desc{white-space:pre-line;color:#334155;margin:16px 0}
+.desc{white-space:pre-line;color:var(--desc);margin:16px 0}
 .agent{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--bg);border-radius:12px;padding:14px 16px}
 .btn{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-weight:600;cursor:pointer;text-decoration:none}
 .btn:hover{background:var(--acd)}
-.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--ln)}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--ln)}
 form .row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 form label{display:block;font-size:13px;color:var(--mut);margin-bottom:12px}
-form input,form select,form textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--ln);border-radius:8px;background:#fff}
+form input,form select,form textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--ln);border-radius:8px;background:var(--card)}
 form textarea{min-height:90px;resize:vertical}
 .hint{font-size:12.5px;color:var(--mut);margin:-6px 0 12px}
 .fl{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}

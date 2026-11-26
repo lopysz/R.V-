@@ -76,3 +76,8 @@ function detalhe(id){
  const th=$('#dbody .thumbs');if(th)th.addEventListener('click',e=>{if(e.target.tagName==='IMG'){$('#big').src=e.target.src;th.querySelectorAll('img').forEach(x=>x.classList.toggle('on',x===e.target))}});
  dlg.showModal();
 }
+
+/* ===== TEMA (claro / noturno) ===== */
+function rotuloTema(){$('#themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'☀ Claro':'☾ Noturno'}
+$('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('tema',t)}catch(e){}rotuloTema()};
+rotuloTema();
