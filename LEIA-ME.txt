@@ -1,1 +1,1 @@
-Coloque aqui as fotos dos imóveis (ex.: sala.jpg) e use o caminho fotos/sala.jpg no cadastro.
+Coloque as fotos dos imoveis aqui, na mesma pasta do index.html (ex.: sala.jpg), e use apenas o nome do arquivo no cadastro (sala.jpg).

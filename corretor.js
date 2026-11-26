@@ -25,7 +25,7 @@ function formImovel(id){
  <label>Corretor<select name="corretor">${CORRETORES.filter(c=>!c.admin).map(c=>opt(c.id,esc(nomeDe(c.id)),i.corretor)).join('')}</select></label></div>
  <label>Descrição<textarea name="descricao">${esc(i.descricao)}</textarea></label>
  <label>Fotos (um link por linha)<textarea name="fotos" placeholder="fotos/sala.jpg">${esc((i.fotos||[]).join('\n'))}</textarea></label>
- <p class="hint">Dica: coloque as imagens na pasta “fotos” do GitHub e escreva o caminho, como fotos/sala.jpg. Ou envie arquivos abaixo (ficam só neste navegador até você exportar).</p>
+ <p class="hint">Dica: envie as imagens para o GitHub junto com os outros arquivos e escreva só o nome, como sala.jpg. Ou envie arquivos abaixo (ficam só neste navegador até você exportar).</p>
  <label>Enviar fotos do computador<input id="up" type="file" accept="image/*" multiple></label>
  <div class="fl"><button class="btn sec" type="button" id="cn">Cancelar</button><button class="btn" type="submit">Salvar imóvel</button></div></form>`;
  $('#cn').onclick=()=>dlg.close();
