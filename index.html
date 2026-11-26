@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>R.V Radar de Vendas</title>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("tema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("tema")||"dark"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<header><div class="wrap top"><div class="brand" id="brand">R.V Radar de Vendas</div><div class="acts"><button class="link" id="themeBtn" aria-label="Alternar tema claro/noturno"></button><button class="link" id="loginBtn">Área do corretor</button></div></div></header>
+<header><div class="wrap top"><div class="brand" id="brand">R.V Radar de Vendas</div><div class="acts"><button class="gear" id="gearBtn" aria-label="Configurações" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div class="menu" id="menu" hidden><button id="loginBtn">Área do corretor</button><button id="themeBtn"></button></div></div></div></header>
 <div class="bar" id="bar" hidden><div class="wrap">
 <b id="who"></b>
 <button class="pri" id="novo">Novo imóvel</button>
@@ -28,7 +28,6 @@
 <input id="fq" type="search" placeholder="Buscar por bairro ou nome" aria-label="Buscar">
 <select id="fb" aria-label="Quartos"><option value="">Quartos</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select>
 <select id="fp" aria-label="Preço máximo"><option value="">Preço máximo</option><option value="300000">Até R$ 300 mil</option><option value="500000">Até R$ 500 mil</option><option value="800000">Até R$ 800 mil</option><option value="1200000">Até R$ 1,2 milhão</option><option value="2000000">Até R$ 2 milhões</option></select>
-<select id="fc" aria-label="Corretor"><option value="">Todos os corretores</option></select>
 </div>
 <p class="count" id="count"></p>
 <div class="grid" id="grid"></div>

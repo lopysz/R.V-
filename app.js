@@ -18,15 +18,11 @@ function aplicar(){
  const c=cfg(),r=document.documentElement.style;
  $('#brand').textContent=c.marca;$('#hTitulo').textContent=c.titulo;$('#hSub').textContent=c.sub;$('#rodape').textContent=c.rodape;document.title=c.marca;
  r.setProperty('--ac',c.cor);r.setProperty('--acd',escurecer(c.cor));
- const v=$('#fc').value;
- $('#fc').innerHTML='<option value="">Todos os corretores</option>'+CORRETORES.filter(x=>!x.admin).map(x=>`<option value="${x.id}">${esc(nomeDe(x.id))}</option>`).join('');
- $('#fc').value=v;
 }
 
 async function init(){
  try{const r=await fetch('imoveis.json',{cache:'no-store'});if(!r.ok)throw 0;const d=norm(await r.json());pub=d.imoveis;pubCfg=mescla(d.config)}catch(e){pub=EXEMPLOS;pubCfg=mescla({})}
  aplicar();
- const p=new URLSearchParams(location.search).get('corretor');if(p)$('#fc').value=p;
  const u=sessionStorage.getItem('user');if(u){user=CORRETORES.find(c=>c.id===u);if(user)abrirRascunho()}
  desenhar();
 }
@@ -41,8 +37,8 @@ function barra(){$('#bar').hidden=!user;$('#loginBtn').textContent=user?'Modo co
 /* ===== LISTA ===== */
 function desenhar(){
  aplicar();
- const q=$('#fq').value.toLowerCase(),b=+$('#fb').value||0,p=+$('#fp').value||1e12,c=$('#fc').value;
- const r=lista().filter(i=>(!q||(i.titulo+' '+i.bairro).toLowerCase().includes(q))&&i.quartos>=b&&i.preco<=p&&(!c||i.corretor===c));
+ const q=$('#fq').value.toLowerCase(),b=+$('#fb').value||0,p=+$('#fp').value||1e12;
+ const r=lista().filter(i=>(!q||(i.titulo+' '+i.bairro).toLowerCase().includes(q))&&i.quartos>=b&&i.preco<=p);
  $('#count').textContent=r.length===1?'1 imóvel encontrado':r.length+' imóveis encontrados';
  $('#grid').innerHTML=r.length?r.map(card).join(''):'<div class="empty">Nenhum imóvel com esses filtros. Tente ampliar a busca.</div>';
 }
@@ -57,7 +53,7 @@ $('#grid').addEventListener('click',e=>{
  if(bd){e.stopPropagation();if(confirm('Excluir este imóvel?')){draft=draft.filter(i=>i.id!==bd.dataset.d);salvar();desenhar()}return}
  const c=e.target.closest('.card');if(c)detalhe(c.dataset.id);
 });
-['#fq','#fb','#fp','#fc'].forEach(s=>$(s).addEventListener('input',desenhar));
+['#fq','#fb','#fp'].forEach(s=>$(s).addEventListener('input',desenhar));
 
 /* ===== DETALHE ===== */
 const dlg=$('#dlg');
@@ -78,6 +74,13 @@ function detalhe(id){
 }
 
 /* ===== TEMA (claro / noturno) ===== */
-function rotuloTema(){$('#themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'☀ Claro':'☾ Noturno'}
+function rotuloTema(){$('#themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'☀ Mudar para modo claro':'☾ Mudar para modo noturno'}
 $('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('tema',t)}catch(e){}rotuloTema()};
 rotuloTema();
+
+/* ===== MENU DA ENGRENAGEM ===== */
+const menu=$('#menu'),gear=$('#gearBtn');
+const fechaMenu=()=>{menu.hidden=true;gear.setAttribute('aria-expanded','false')};
+gear.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden;gear.setAttribute('aria-expanded',String(!menu.hidden))};
+menu.addEventListener('click',e=>{if(e.target.closest('button'))fechaMenu()});
+document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('#menu'))fechaMenu()});

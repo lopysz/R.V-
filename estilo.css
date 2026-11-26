@@ -7,12 +7,17 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;back
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{background:var(--card);border-bottom:1px solid var(--ln)}
+header{background:var(--card);border-bottom:1px solid var(--ln);position:relative}
 .top{display:flex;align-items:center;justify-content:space-between;height:60px}
 .brand{font-weight:700;font-size:18px;letter-spacing:-.01em}
 .link{background:none;border:0;color:var(--mut);cursor:pointer;font-size:14px;padding:8px}
 .link:hover{color:var(--ink)}
-.acts{display:flex;align-items:center;gap:4px}
+.acts{display:flex;align-items:center}
+.gear{background:none;border:0;color:var(--mut);cursor:pointer;padding:8px;display:grid;place-items:center;border-radius:10px}
+.gear:hover{color:var(--ink)}
+.menu{position:absolute;right:12px;top:54px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:6px;min-width:210px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.menu button{display:block;width:100%;text-align:left;padding:12px 14px;background:none;border:0;border-radius:8px;cursor:pointer;font-size:15px;color:var(--ink)}
+.menu button:hover{background:var(--bg)}
 .hero{padding:40px 0 28px}
 h1{font-size:clamp(28px,5vw,42px);line-height:1.1;letter-spacing:-.025em;margin:0 0 8px;font-weight:700}
 .sub{color:var(--mut);margin:0;font-size:17px;max-width:52ch}
@@ -22,7 +27,7 @@ h1{font-size:clamp(28px,5vw,42px);line-height:1.1;letter-spacing:-.025em;margin:
 .bar button{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13px}
 .bar button:hover{background:rgba(255,255,255,.22)}
 .bar .pri{background:#fff;color:#0f172a;font-weight:600}
-.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:24px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:24px}
 .filters input,.filters select{width:100%;height:46px;border:1px solid var(--ln);background:var(--card);border-radius:10px;padding:0 14px}
 .count{color:var(--mut);font-size:14px;margin:0 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;padding-bottom:60px}
